@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudyBot — an academic AI chat interface for syllabus questions and lecture-note summaries." />
+  <title>StudyBot — Academic AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>StudyBot</strong><span>Academic AI Assistant</span></div></div>
+      <button class="new-chat" id="newChat">＋ New study chat</button>
+      <div class="sidebar-label">Saved sessions</div>
+      <div class="sessions" id="sessions"></div>
+      <div class="sidebar-bottom">
+        <div class="tip"><span>✦</span><div><strong>Study smarter</strong><p>Use Tutor for explanations, Quizzer for practice, and Summarizer for notes.</p></div></div>
+        <div class="status-row"><span class="dot" id="statusDot"></span><span id="statusText">Checking API…</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open sidebar">☰</button>
+        <div><div class="eyebrow">STUDY SPACE</div><h1 id="chatTitle">New study chat</h1></div>
+        <div class="top-actions"><span class="model-pill" id="modelPill">API relay</span><button class="icon-btn" id="clearChat" title="Clear current chat">⌫</button></div>
+      </header>
+
+      <section class="preset-bar">
+        <div class="preset-copy"><span class="spark">✦</span><div><strong>Assistant mode</strong><small>Choose the behavior for this session</small></div></div>
+        <div class="presets" id="presets">
+          <button class="preset active" data-preset="Tutor"><span>◈</span><b>Tutor</b><small>Explain & teach</small></button>
+          <button class="preset" data-preset="Quizzer"><span>◇</span><b>Quizzer</b><small>Practice questions</small></button>
+          <button class="preset" data-preset="Summarizer"><span>≡</span><b>Summarizer</b><small>Compress notes</small></button>
+        </div>
+      </section>
+
+      <section class="chat" id="chat" aria-live="polite"></section>
+
+      <div class="composer-wrap">
+        <div class="quick-prompts" id="quickPrompts">
+          <button data-prompt="Explain this topic in simple exam-ready language">Explain simply</button>
+          <button data-prompt="Give me a 10-mark answer with key points">10-mark answer</button>
+          <button data-prompt="Quiz me with 5 questions">Quiz me</button>
+        </div>
+        <form class="composer" id="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask about your syllabus, paste notes, or request a summary…" aria-label="Message"></textarea>
+          <div class="composer-foot"><span>Enter to send · Shift + Enter for a new line</span><button class="send-btn" id="sendBtn" type="submit">Send <span>↗</span></button></div>
+        </form>
+        <p class="disclaimer">StudyBot can make mistakes. Verify important academic facts with your notes or textbook.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

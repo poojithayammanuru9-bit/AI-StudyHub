@@ -1,0 +1,9 @@
+{
+  "name": "studybot-academic-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "node --watch server.js", "start": "node server.js"},
+  "dependencies": {"dotenv": "^17.2.2", "express": "^5.1.0", "openai": "^6.10.0"},
+  "engines": {"node": ">=20"}
+}
